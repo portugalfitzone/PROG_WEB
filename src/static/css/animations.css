@@ -1,0 +1,48 @@
+/* ==========================================================================
+   animations.css — movimento só quando responde a uma ação.
+   Nada anima sozinho à entrada: a transição entre páginas e as mensagens
+   reveladas pelo JS são os únicos momentos.
+   ========================================================================== */
+
+/* Transição suave entre páginas (Chrome/Edge 126+, Safari 18.2+).
+   A barra de topo é a mesma em todas as páginas: com nome próprio fica
+   parada em vez de piscar a cada navegação. */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.18s;
+}
+
+#authInfo {
+  view-transition-name: app-bar;
+}
+
+::view-transition-group(app-bar) {
+  animation-duration: 0s;
+}
+
+/* mensagens e blocos que o JS revela em resposta a uma ação */
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

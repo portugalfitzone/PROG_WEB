@@ -1,0 +1,300 @@
+/* ==========================================================================
+   pages.css — layout por página (o HTML não tem classes: cada página é
+   reconhecida pelo elemento que só ela tem).
+   Largura da coluna (--col):  tabelas 64rem · menus 52rem · turma 46rem ·
+                               formulários 36rem · início de sessão 25rem
+   ========================================================================== */
+
+/* ---------- Início de sessão: cartão estreito, centrado na vertical ---------- */
+body:has(#loginForm) {
+  --col: 25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* marca por cima do título */
+body:has(#loginForm) h1 {
+  margin-block: 0 1.5rem;
+}
+
+body:has(#loginForm) h1::before {
+  content: "";
+  display: block;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: 1.25rem;
+  background: var(--mark) center / contain no-repeat;
+}
+
+body:has(#loginForm) form {
+  margin-block-start: 0;
+  padding: 1.75rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+body:has(#loginForm) button[type="submit"] {
+  width: 100%;
+  margin: 1.75rem 0 0;
+}
+
+/* ---------- Índice (utilizador, administrador, professor) ---------- */
+body:has(#adminMenu) {
+  --col: 38rem;
+}
+
+body:has(#adminMenu) > h2 {
+  margin-block: 0 0.25rem;
+  font-size: var(--fs-lg);
+  letter-spacing: -0.015em;
+}
+
+body:has(#adminMenu) > h2 + p {
+  margin-block: 0 1.25rem;
+  color: var(--muted);
+}
+
+/* cada opção é um cartão; o JS mostra/esconde o parágrafo (#adminMenu, #profMenu) */
+body:has(#adminMenu) > p:has(> a) {
+  margin-block: 0 0.75rem;
+}
+
+/* ---------- Menus de administração e de professores ---------- */
+body:has(#conteudoAdmin),
+body:has(#conteudoProf) {
+  --col: 52rem;
+}
+
+/* duas colunas quando cabem, uma no telemóvel; os títulos atravessam as colunas */
+#conteudoAdmin,
+#conteudoProf {
+  columns: 17rem 2;
+  column-gap: 1rem;
+}
+
+#conteudoAdmin h2,
+#conteudoProf h2 {
+  column-span: all;
+  margin-block: 2.25rem 0.75rem;
+  font-size: var(--fs-base);
+  font-weight: 650;
+  color: var(--text);
+}
+
+#conteudoAdmin h2:first-child,
+#conteudoProf h2:first-child {
+  margin-block-start: 0;
+}
+
+#conteudoAdmin p,
+#conteudoProf p {
+  margin-block: 0 0.75rem;
+  break-inside: avoid;
+}
+
+/* ---------- Formulários: coluna de leitura confortável ---------- */
+body:has(#adicionarAlunoForm),
+body:has(#adicionarTurmaForm),
+body:has(#removerAlunoForm),
+body:has(#oFormulario) {
+  --col: 36rem;
+}
+
+/* texto de apoio por cima do formulário */
+#conteudoRemover > p {
+  margin-block: 0 1.25rem;
+  color: var(--muted);
+}
+
+/* ficha do utilizador que aparece dentro do formulário */
+#infoAluno {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+#infoAluno h3 {
+  margin-bottom: 0.5rem;
+}
+
+/* página antiga do formulário (static/formCriaAluno.html): sem título */
+body:has(#oFormulario) form {
+  margin-block-start: 2.5rem;
+}
+
+/* ---------- Gerir turmas: tabela larga + formulário de edição por baixo ---------- */
+#gerirTurmaForm {
+  max-width: 36rem;
+  margin-block-start: 2rem;
+}
+
+/* ---------- Gerir alunos de turmas ---------- */
+body:has(#selecionarTurma) {
+  --col: 46rem;
+}
+
+/* cada secção é um cartão */
+.secao {
+  margin-block: 0 1rem;
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.secao h2 {
+  margin-block: 0 0.9rem;
+}
+
+#secaoAdicionar > p {
+  color: var(--muted);
+}
+
+/* o formulário vive dentro do cartão: sem segunda caixa */
+#formAdicionarAluno {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* campo de texto e botão lado a lado */
+#formAdicionarAluno .campo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: stretch;
+}
+
+#formAdicionarAluno .campo input {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+#formAdicionarAluno .campo button {
+  flex: none;
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* ficha da turma e do utilizador: rótulo à esquerda, valor à direita */
+#infoTurma h2 {
+  margin-block: 0 0.75rem;
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+#infoTurma p,
+#infoAluno p {
+  margin: 0;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+#infoTurma p:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+#infoTurma p strong,
+#infoAluno p strong {
+  display: inline-block;
+  min-width: 9rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+#infoTurma p span,
+#infoAluno p span {
+  font-weight: 600;
+}
+
+/* lista de alunos inscritos (criada pelo JS): linhas finas */
+div#listaAlunos > p {
+  margin: 0;
+  padding: 0.25rem 0;
+  color: var(--muted);
+}
+
+div#listaAlunos ul,
+div#listaAlunos ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+div#listaAlunos li,
+div#listaAlunos > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--line);
+}
+
+div#listaAlunos li:first-child,
+div#listaAlunos > div:first-child {
+  padding-top: 0.25rem;
+  border-top: 0;
+}
+
+/* nome por cima; número e e-mail por baixo, mais discretos */
+.dados-aluno {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.85rem;
+  min-width: 0;
+}
+
+.dados-aluno strong {
+  flex: 0 0 100%;
+  font-weight: 600;
+}
+
+.secundario {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Páginas antigas (static/index.html) ---------- */
+body:has(> a[href^="/ListaAlunos"]) {
+  --col: 38rem;
+}
+
+/* ---------- Ecrãs pequenos ---------- */
+@media (max-width: 640px) {
+  h1 {
+    margin-block: 1.75rem 1.25rem;
+  }
+
+  .secao {
+    padding: 1.25rem 1rem;
+  }
+
+  /* o botão ao lado do campo ocupa a linha de baixo, em largura total */
+  #formAdicionarAluno .campo button {
+    flex: 1 1 100%;
+    width: auto;
+  }
+
+  /* etiqueta por cima do valor */
+  #infoTurma p strong,
+  #infoAluno p strong {
+    display: block;
+    min-width: 0;
+    font-size: var(--fs-sm);
+  }
+
+  #infoTurma p,
+  #infoAluno p {
+    padding-block: 0.55rem;
+  }
+}
